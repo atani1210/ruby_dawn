@@ -1,0 +1,166 @@
+{{ 'section-custom-footer.css' | asset_url | stylesheet_tag }}
+
+<div class="custom-footer">
+  {%- if section.settings.background_image != blank -%}
+    <div class="custom-footer__bg">
+      {{ section.settings.background_image | image_url: width: 1000 | image_tag: loading: 'lazy' }}
+    </div>
+  {%- endif -%}
+
+  <div class="custom-footer__content">
+    {%- if section.settings.logo != blank -%}
+      <div class="custom-footer__logo">
+        {{ section.settings.logo | image_url: width: 400 | image_tag: loading: 'lazy' }}
+      </div>
+    {%- endif -%}
+
+    <nav class="custom-footer__nav">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'title' -%}
+            <span class="custom-footer__nav-item custom-footer__nav-title" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+            </span>
+          {%- when 'link' -%}
+            <a href="{{ block.settings.url }}" class="custom-footer__nav-item custom-footer__nav-link" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+            </a>
+        {%- endcase -%}
+      {%- endfor -%}
+    </nav>
+
+    <div class="custom-footer__social">
+      {%- if section.settings.social_1_icon != blank and section.settings.social_1_url != blank -%}
+        <a href="{{ section.settings.social_1_url }}" class="custom-footer__social-link" aria-label="Social link 1">
+          <img src="{{ section.settings.social_1_icon | image_url: width: 60 }}" alt="" width="18" height="18" loading="lazy">
+        </a>
+      {%- endif -%}
+      {%- if section.settings.social_2_icon != blank and section.settings.social_2_url != blank -%}
+        <a href="{{ section.settings.social_2_url }}" class="custom-footer__social-link" aria-label="Social link 2">
+          <img src="{{ section.settings.social_2_icon | image_url: width: 60 }}" alt="" width="18" height="18" loading="lazy">
+        </a>
+      {%- endif -%}
+      {%- if section.settings.social_3_icon != blank and section.settings.social_3_url != blank -%}
+        <a href="{{ section.settings.social_3_url }}" class="custom-footer__social-link" aria-label="Social link 3">
+          <img src="{{ section.settings.social_3_icon | image_url: width: 60 }}" alt="" width="18" height="18" loading="lazy">
+        </a>
+      {%- endif -%}
+      {%- if section.settings.social_4_icon != blank and section.settings.social_4_url != blank -%}
+        <a href="{{ section.settings.social_4_url }}" class="custom-footer__social-link" aria-label="Social link 4">
+          <img src="{{ section.settings.social_4_icon | image_url: width: 60 }}" alt="" width="18" height="18" loading="lazy">
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Footer",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "header",
+      "content": "Social links"
+    },
+    {
+      "type": "image_picker",
+      "id": "social_1_icon",
+      "label": "Icon 1"
+    },
+    {
+      "type": "url",
+      "id": "social_1_url",
+      "label": "URL 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "social_2_icon",
+      "label": "Icon 2"
+    },
+    {
+      "type": "url",
+      "id": "social_2_url",
+      "label": "URL 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "social_3_icon",
+      "label": "Icon 3"
+    },
+    {
+      "type": "url",
+      "id": "social_3_url",
+      "label": "URL 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "social_4_icon",
+      "label": "Icon 4"
+    },
+    {
+      "type": "url",
+      "id": "social_4_url",
+      "label": "URL 4"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "name": "Title",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Title",
+          "default": "Category"
+        }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Link text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Footer",
+      "blocks": [
+        { "type": "title", "settings": { "text": "Categories" } },
+        { "type": "link", "settings": { "text": "All Products" } },
+        { "type": "link", "settings": { "text": "Digital Downloads" } },
+        { "type": "title", "settings": { "text": "Information" } },
+        { "type": "link", "settings": { "text": "FAQ" } },
+        { "type": "link", "settings": { "text": "Contact" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

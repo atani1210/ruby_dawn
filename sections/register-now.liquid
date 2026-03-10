@@ -1,0 +1,57 @@
+{{ 'section-register-now.css' | asset_url | stylesheet_tag }}
+
+<div class="register-now">
+  {%- if section.settings.image != blank -%}
+    <div class="register-now__bg">
+      {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy' }}
+    </div>
+  {%- endif -%}
+
+  <div class="register-now__content">
+    <div class="register-now__form-wrapper">
+      {%- form 'customer', id: 'RegisterForm' -%}
+        <div class="register-now__form">
+          <input
+            type="text"
+            name="customer[first_name]"
+            class="register-now__input"
+            placeholder="Name"
+            required
+          >
+          <input
+            type="email"
+            name="customer[email]"
+            class="register-now__input"
+            placeholder="Email"
+            required
+          >
+          <input type="hidden" name="customer[tags]" value="register-now">
+          <button type="submit" class="register-now__button">Register Now</button>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Register Now",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Register Now"
+    }
+  ]
+}
+{% endschema %}

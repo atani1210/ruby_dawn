@@ -1,0 +1,79 @@
+{{ 'section-home-ads.css' | asset_url | stylesheet_tag }}
+
+<div class="section-home-ads">
+  <div class="section-home-ads__top">
+    {%- if section.settings.logo != blank -%}
+      <div class="section-home-ads__logo">
+        {{ section.settings.logo | image_url: width: 400 | image_tag: loading: 'lazy' }}
+      </div>
+    {%- endif -%}
+    <p class="section-home-ads__tagline">Safe, fun and educational activities<br>inspired by Ruby and Bonnie</p>
+  </div>
+
+  <div class="section-home-ads__features">
+    <div class="section-home-ads__feature">
+      {%- if section.settings.icon1 != blank -%}
+        <div class="section-home-ads__feature-icon">
+          {{ section.settings.icon1 | image_url: width: 120 | image_tag: loading: 'lazy' }}
+        </div>
+      {%- endif -%}
+      <p class="section-home-ads__feature-text">Encourages creativity</p>
+    </div>
+
+    <div class="section-home-ads__feature">
+      {%- if section.settings.icon2 != blank -%}
+        <div class="section-home-ads__feature-icon">
+          {{ section.settings.icon2 | image_url: width: 120 | image_tag: loading: 'lazy' }}
+        </div>
+      {%- endif -%}
+      <p class="section-home-ads__feature-text">Family friendly</p>
+    </div>
+
+    <div class="section-home-ads__feature">
+      {%- if section.settings.icon3 != blank -%}
+        <div class="section-home-ads__feature-icon">
+          {{ section.settings.icon3 | image_url: width: 120 | image_tag: loading: 'lazy' }}
+        </div>
+      {%- endif -%}
+      <p class="section-home-ads__feature-text">Printable instantly</p>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Home Ads",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon1",
+      "label": "Icon 1 (Encourages creativity)"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon2",
+      "label": "Icon 2 (Family friendly)"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon3",
+      "label": "Icon 3 (Printable instantly)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Ads"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,176 @@
+.video-slideshow {
+  padding: 2rem 0;
+  text-align: center;
+  position: relative;
+}
+
+/* Logo in pink circle, overlapping the white card */
+.video-slideshow__logo-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  margin-bottom: -60px; /* half the circle overlaps the card */
+}
+
+.video-slideshow__logo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: #f5c6e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.video-slideshow__logo img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+/* White card containing everything except logo */
+.video-slideshow__card {
+  position: relative;
+  background: #fff;
+  border-radius: 2rem;
+  margin: 0 1.5rem;
+  padding: 80px 2rem 2rem; /* top padding accounts for logo overlap */
+}
+
+.video-slideshow__header {
+  margin-bottom: 1.5rem;
+}
+
+.video-slideshow__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #000;
+}
+
+.video-slideshow__description {
+  margin: 0;
+  font-size: 1.4rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+.video-slideshow__channel-icon {
+  margin: 1rem auto 0;
+  width: 40px;
+  height: 40px;
+}
+
+.video-slideshow__channel-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Slider overrides */
+.video-slideshow__slider .slideshow {
+  margin-bottom: 0;
+}
+
+.video-slideshow__slider .slideshow__slide {
+  min-height: auto;
+}
+
+.video-slideshow__slider .slideshow__slide::before,
+.video-slideshow__slider .banner::before {
+  display: none !important;
+  padding-bottom: 0 !important;
+}
+
+.video-slideshow__media {
+  width: 100%;
+  border-radius: 1.2rem;
+  overflow: hidden;
+}
+
+.video-slideshow__media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.video-slideshow__video-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.video-slideshow__poster {
+  position: relative;
+  cursor: pointer;
+}
+
+.video-slideshow__poster img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.video-slideshow__play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 2;
+}
+
+.video-slideshow__play-btn svg {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Footer: title + dots */
+.video-slideshow__footer {
+  padding: 1.2rem 0 0;
+}
+
+.video-slideshow__slide-titles {
+  position: relative;
+  height: 2.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.video-slideshow__slide-title {
+  display: none;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #000;
+  line-height: 2.4rem;
+}
+
+.video-slideshow__slide-title--active {
+  display: block;
+}
+
+/* Dot controls */
+.video-slideshow__footer .slideshow__controls {
+  position: static;
+  background: transparent;
+  border: none;
+  padding: 0;
+  justify-content: center;
+}
+
+.video-slideshow__footer .slider-counter__link--dots .dot {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid #E10FCA;
+  background-color: transparent;
+}
+
+.video-slideshow__footer .slider-counter__link--active.slider-counter__link--dots .dot {
+  background-color: #E10FCA;
+  border-color: #E10FCA;
+}

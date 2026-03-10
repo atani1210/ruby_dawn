@@ -1,0 +1,65 @@
+.section-home-ads {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .section-home-ads {
+    display: block;
+  }
+}
+
+.section-home-ads__top {
+  background-color: #f0b4f0;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.section-home-ads__logo {
+  max-width: 180px;
+  margin: 0 auto 1.5rem;
+}
+
+.section-home-ads__logo img {
+  width: 100%;
+  height: auto;
+}
+
+.section-home-ads__tagline {
+  color: #000;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.section-home-ads__features {
+  background-color: #fff;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.section-home-ads__feature {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.section-home-ads__feature-icon {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.section-home-ads__feature-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.section-home-ads__feature-text {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
